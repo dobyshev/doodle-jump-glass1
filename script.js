@@ -483,4 +483,13 @@ document.addEventListener("DOMContentLoaded", () => {
     requestAnimationFrame(gameLoop);
   }
   gameLoop();
+
+  // Проверка Telegram WebApp
+  if (window.Telegram?.WebApp) {
+    console.log("Telegram WebApp detected");
+    window.Telegram.WebApp.ready();
+    window.Telegram.WebApp.expand();
+  } else {
+    console.log("Not in Telegram");
+  }
 });
